@@ -1,6 +1,9 @@
 <?php
+require_once __DIR__ . '/../src/Remise.php';
+
 $montant = isset($_POST['montant']) ? (float) $_POST['montant'] : 0;
-$resultat = $montant * 0.10;
+$remise = new Remise();
+$resultat = $remise->calcul($montant);
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -9,4 +12,4 @@ $resultat = $montant * 0.10;
   <p>10 % de <?= htmlspecialchars($montant) ?> = <?= $resultat ?></p>
   <a href="index.php">Retour</a>
 </body>
-</html> 
+</html>
